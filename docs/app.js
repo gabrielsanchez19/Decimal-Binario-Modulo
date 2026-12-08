@@ -4,12 +4,45 @@ const exercises = [
   { decimal: 19, answer: '10011', hints: ['Compara el resto con cada posición de izquierda a derecha.', '16 cabe y deja 3; compara las posiciones siguientes con ese resto.', 'Al terminar, el resto debe ser 0. Revisa las columnas de derecha a izquierda.'] },
   { decimal: 26, answer: '11010', hints: ['Después de elegir 16, actualiza el resto antes de seguir.', 'Elige la posición mayor que quepa en el resto.', 'Examina las posiciones pequeñas y conserva el lugar de cada bit, incluso si su valor es 0.'] }
 ];
+const errorCases = [
+  {
+    target: 23, wrong: '10101', selected: 1,
+    options: ['Activar la posición 8', 'Activar la posición 2', 'Añadir un sexto bit al final'],
+    reasons: ['Activar 8 produciría 29.', 'Faltaba la posición 2: 16 + 4 + 2 + 1 = 23.', 'Añadir un bit cambia todas las posiciones y ya no sería un patrón de cinco bits.'],
+    correction: 'La corrección es 10111₂: activar la posición 2 para obtener 16 + 4 + 2 + 1 = 23.'
+  },
+  {
+    target: 18, wrong: '11000', selected: 2,
+    options: ['Activar solo la posición 2', 'Desactivar la posición 4', 'Desactivar la posición 8 y activar la 2'],
+    reasons: ['Activar solo 2 produciría 26.', 'La posición 4 ya está en 0; esa acción no cambia el valor 24.', 'Al quitar 8 y sumar 2 se obtiene 16 + 2 = 18.'],
+    correction: 'La corrección es 10010₂: desactivar 8 y activar 2 para obtener 16 + 2 = 18.'
+  },
+  {
+    target: 13, wrong: '01011', selected: 0,
+    options: ['Activar la posición 4 y desactivar la 2', 'Activar solo la posición 4', 'Desactivar la posición 8 y activar la 16'],
+    reasons: ['Cambiar 2 por 4 da 8 + 4 + 1 = 13.', 'Activar solo 4 produciría 15.', 'Quitar 8 y añadir 16 produciría 19.'],
+    correction: 'La corrección es 01101₂: activar 4 y desactivar 2 para obtener 8 + 4 + 1 = 13.'
+  }
+];
+const quizQuestions = [
+  { prompt: 'Una lectura ficticia marca 27₁₀. ¿Qué patrón de cinco bits corresponde?', options: ['11011₂', '11001₂', '11101₂', '11010₂'], correct: 0, explanation: '27 = 16 + 8 + 2 + 1; por eso el patrón es 11011₂.' },
+  { prompt: 'Otra lectura ficticia marca 29₁₀. ¿Qué patrón de cinco bits corresponde?', options: ['11011₂', '11101₂', '10111₂', '11110₂'], correct: 1, explanation: '29 = 16 + 8 + 4 + 1; por eso el patrón es 11101₂.' },
+  { prompt: '¿Qué decimal representa 01101₂?', options: ['11', '15', '13', '21'], correct: 2, explanation: 'Los bits activos están en 8, 4 y 1: 8 + 4 + 1 = 13.' },
+  { prompt: '¿Qué decimal representa 10110₂?', options: ['20', '23', '26', '22'], correct: 3, explanation: 'Los bits activos están en 16, 4 y 2: 16 + 4 + 2 = 22.' },
+  { prompt: '¿Qué suma comprueba 10001₂?', options: ['16 + 2', '16 + 1', '8 + 4 + 1', '16 + 4 + 1'], correct: 1, explanation: 'Solo las posiciones 16 y 1 tienen bit 1: la suma es 17.' },
+  { prompt: '¿Qué suma comprueba 01110₂?', options: ['8 + 4 + 1', '16 + 4 + 2', '8 + 4 + 2', '8 + 2 + 1'], correct: 2, explanation: 'Los bits de 8, 4 y 2 están activos: la suma es 14.' },
+  { prompt: 'Para una lectura de 26, alguien propone 11000₂ y obtiene 24. ¿Qué cambio corrige el patrón?', options: ['Activar la posición 4', 'Desactivar la posición 8', 'Añadir un sexto bit', 'Activar la posición 2'], correct: 3, explanation: 'Faltan 2 para llegar a 26; al activar esa posición queda 11010₂.' },
+  { prompt: 'Para una lectura de 28, alguien propone 11110₂ y obtiene 30. ¿Qué cambio corrige el patrón?', options: ['Desactivar la posición 2', 'Desactivar la posición 4', 'Activar la posición 1', 'Desactivar la posición 8'], correct: 0, explanation: 'Sobran 2; al desactivar esa posición queda 11100₂ = 16 + 8 + 4 = 28.' },
+  { prompt: 'Quieres representar 18 y ya elegiste 16; resta 2. ¿Qué bits corresponden a 8, 4, 2 y 1, en ese orden?', options: ['1, 0, 1, 0', '0, 1, 0, 0', '0, 0, 1, 0', '0, 0, 0, 1'], correct: 2, explanation: 'Ni 8 ni 4 caben en el resto 2; eliges 2 y dejas 1 en 0.' },
+  { prompt: '¿Por qué se conservan los ceros al escribir un patrón de cinco bits?', options: ['Cada cero añade una unidad al total', 'Mantienen la posición de los demás bits aunque no suman valor', 'Se pueden borrar sin cambiar las posiciones', 'Indican que hay que duplicar el valor anterior'], correct: 1, explanation: 'Un 0 aporta cero, pero conserva el lugar y el valor posicional de cada columna.' }
+];
 const $ = (selector) => document.querySelector(selector);
 const bitControls = $('#bit-controls');
 let bits = [1, 0, 1, 0, 1];
 let exerciseIndex = 0;
 let hintIndex = 0;
 let attempted = false;
+let errorIndex = 0;
 const visited = new Set(['introduccion']);
 
 function renderBits() {
@@ -89,14 +122,106 @@ $('#check-answer').addEventListener('click', () => {
 });
 $('#answer-input').addEventListener('keydown', (event) => { if (event.key === 'Enter') $('#check-answer').click(); });
 $('#next-exercise').addEventListener('click', () => { if (exerciseIndex < exercises.length - 1) { exerciseIndex += 1; showExercise(); $('#answer-input').focus(); } else { $('#feedback').textContent = 'Completaste los tres ejercicios. Vuelve a probar cualquier patrón en el explorador.'; $('#next-exercise').hidden = true; } });
-document.querySelectorAll('[data-error]').forEach((button) => button.addEventListener('click', () => {
-  document.querySelectorAll('[data-error]').forEach((b) => b.removeAttribute('aria-pressed'));
-  button.setAttribute('aria-pressed', 'true');
-  const target = $('#error-feedback');
-  if (button.dataset.error === 'b') { target.textContent = 'Correcto. 23 = 16 + 4 + 2 + 1, así que el patrón es 10111₂. La posición de 8 permanece en 0; faltaba activar la de 2.'; target.className = 'feedback success'; }
-  else if (button.dataset.error === 'a') { target.textContent = 'Activar 8 da 11101₂, cuya suma es 16 + 8 + 4 + 1 = 29. Para llegar a 23, conserva 8 en 0 y activa 2: 10111₂.'; target.className = 'feedback error'; }
-  else { target.textContent = 'Agregar un bit cambia la cantidad de posiciones y no corresponde a esta representación de cinco bits. Mantén los valores 16, 8, 4, 2 y 1.'; target.className = 'feedback error'; }
-}));
+function showErrorCase() {
+  const item = errorCases[errorIndex];
+  const sum = [...item.wrong].reduce((total, bit, index) => total + Number(bit) * positions[index], 0);
+  $('#error-count').textContent = `Caso ${errorIndex + 1} de ${errorCases.length}`;
+  $('#error-prompt').textContent = `Una persona intenta representar ${item.target}₁₀ así, pero su comprobación da ${sum}:`;
+  $('#error-bits').textContent = item.wrong.split('').join('  ');
+  $('#error-sum').textContent = `${positions.filter((_, index) => item.wrong[index] === '1').join(' + ')} = ${sum}`;
+  const options = $('#error-options');
+  options.replaceChildren();
+  item.options.forEach((label, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      [...options.children].forEach((choice) => { choice.disabled = true; });
+      const correct = index === item.selected;
+      $('#error-feedback').textContent = `${correct ? 'Correcto.' : 'Todavía no.'} ${item.reasons[index]} ${item.correction}`;
+      $('#error-feedback').className = `feedback ${correct ? 'success' : 'error'}`;
+      $('#next-error').hidden = false;
+      $('#next-error').textContent = errorIndex === errorCases.length - 1 ? 'Repetir los casos ↺' : 'Siguiente caso →';
+    });
+    options.append(button);
+  });
+  $('#error-feedback').textContent = '';
+  $('#error-feedback').className = 'feedback';
+  $('#next-error').hidden = true;
+}
+$('#next-error').addEventListener('click', () => {
+  errorIndex = (errorIndex + 1) % errorCases.length;
+  showErrorCase();
+  $('#error-options button').focus();
+});
+function renderQuiz() {
+  const container = $('#quiz-questions');
+  container.replaceChildren();
+  quizQuestions.forEach((question, index) => {
+    const fieldset = document.createElement('fieldset');
+    fieldset.className = 'quiz-question';
+    const legend = document.createElement('legend');
+    legend.textContent = `${index + 1}. ${question.prompt}`;
+    fieldset.append(legend);
+    question.options.forEach((option, optionIndex) => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = `quiz-${index}`;
+      input.value = String(optionIndex);
+      const span = document.createElement('span');
+      span.textContent = option;
+      label.append(input, span);
+      fieldset.append(label);
+    });
+    container.append(fieldset);
+  });
+}
+$('#quiz-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const answers = quizQuestions.map((_, index) => $('#quiz-form').querySelector(`input[name="quiz-${index}"]:checked`));
+  const missing = answers.findIndex((answer) => !answer);
+  if (missing !== -1) {
+    $('#quiz-status').textContent = `Falta responder la pregunta ${missing + 1} de ${quizQuestions.length}.`;
+    $('#quiz-status').className = 'feedback error';
+    $('#quiz-form').querySelector(`input[name="quiz-${missing}"]`).focus();
+    return;
+  }
+  if (!$('#quiz-process').value.trim()) {
+    $('#quiz-status').textContent = 'Falta escribir tu comprobación breve antes de calificar.';
+    $('#quiz-status').className = 'feedback error';
+    $('#quiz-process').focus();
+    return;
+  }
+  const correct = answers.filter((answer, index) => Number(answer.value) === quizQuestions[index].correct).length;
+  const score = correct * 10;
+  $('#quiz-score').textContent = `Puntuación automática: ${score} de 100 (${correct} de ${quizQuestions.length} respuestas correctas)`;
+  const review = $('#quiz-review');
+  review.replaceChildren();
+  quizQuestions.forEach((question, index) => {
+    const item = document.createElement('p');
+    const isCorrect = Number(answers[index].value) === question.correct;
+    item.textContent = `Pregunta ${index + 1}: ${isCorrect ? 'Correcta' : 'Incorrecta'}. ${question.explanation}`;
+    review.append(item);
+  });
+  $('#quiz-form').querySelectorAll('input[type="radio"]').forEach((input) => { input.disabled = true; });
+  $('#quiz-process').readOnly = true;
+  $('#quiz-submit').disabled = true;
+  $('#quiz-status').textContent = 'Quiz calificado. Revisa tu puntuación y las explicaciones debajo.';
+  $('#quiz-status').className = 'feedback success';
+  $('#quiz-result').hidden = false;
+  $('#quiz-score').focus();
+});
+$('#quiz-retry').addEventListener('click', () => {
+  $('#quiz-form').reset();
+  $('#quiz-form').querySelectorAll('input[type="radio"]').forEach((input) => { input.disabled = false; });
+  $('#quiz-process').readOnly = false;
+  $('#quiz-submit').disabled = false;
+  $('#quiz-result').hidden = true;
+  $('#quiz-status').textContent = '';
+  $('#quiz-status').className = 'feedback';
+  $('#quiz-form input[type="radio"]').focus();
+});
 const checkboxes = [...document.querySelectorAll('[data-check]')];
 function updateChecklist() { const count = checkboxes.filter((box) => box.checked).length; $('#checklist-status').textContent = `${count} de ${checkboxes.length} pasos marcados. Esta lista vive en tu navegador.`; try { localStorage.setItem('decimal-binario-checklist', JSON.stringify(checkboxes.map((box) => box.checked))); } catch {} }
 try { const saved = JSON.parse(localStorage.getItem('decimal-binario-checklist') || '[]'); checkboxes.forEach((box, index) => { box.checked = Boolean(saved[index]); }); } catch {}
@@ -113,4 +238,4 @@ const observer = new IntersectionObserver((entries) => {
   navLinks.forEach((link) => { if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
 }, { rootMargin: '-15% 0px -55% 0px', threshold: 0 });
 sections.forEach((section) => observer.observe(section));
-renderBits(); showExercise();
+renderBits(); showExercise(); showErrorCase(); renderQuiz();

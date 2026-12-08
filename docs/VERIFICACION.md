@@ -12,11 +12,31 @@ Estado al 7 de diciembre de 2026: construcción en curso; no publicado. No se re
 - 26 = 16 + 8 + 2 = 11010₂.
 - 11001₂ = 16 + 8 + 1 = 25₁₀.
 - Error del borrador: 11000₂ suma 24; para 26 se activa el bit 2 y queda 11010₂.
+- Nuevos casos de error: 11000₂ = 24 y 10010₂ = 18; 01011₂ = 11 y 01101₂ = 13.
+- Quiz: 01101₂ = 13, 10110₂ = 22, 10001₂ = 17, 01110₂ = 14 y 11100₂ = 28.
+- Lecturas nuevas del quiz: 27 = 16 + 8 + 2 + 1 = 11011₂; 29 = 16 + 8 + 4 + 1 = 11101₂.
 
 ## Pruebas realizadas en navegador
 
 Prueba en navegador el 7 dic. 2026, incluida la ruta reubicada `/docs/`: cinco secciones y anclas presentes; los selectores 0, 7, 19, 21, 26 y 31 y cambios de bits actualizan patrón y suma; ejercicios 7, 19 y 26 aceptan sus respuestas correctas y explican la suma; entradas vacía e incorrecta y un reintento muestran retroalimentación; las tres pistas del primer ejercicio no imprimen su respuesta antes del intento; las tres opciones de análisis de error responden según el caso; la lista es reactiva y persiste localmente. En viewport emulado de 390 px se muestran los cinco enlaces sin desbordamiento horizontal; también se probó a 320 px: la navegación, el explorador y la tarjeta de evaluación caben dentro del ancho. Con Espacio el explorador cambia el bit, actualiza la suma y conserva foco. Cálculos de contraste para pares representativos: texto principal 13.55:1; etiquetas verdes en papel 6.43:1 y panel verde claro 5.84:1; texto atenuado en tarjeta blanca 6.46:1 y en ilustración verde claro 5.31:1; texto blanco en tarjeta oscura 10.61:1; bit oscuro sobre posición verde 5.00:1; órbita y flecha oscurecidas, respectivamente, 5.31:1 y 6.46:1; anillo de foco 5.86:1; mensajes de error 7.83:1 y acierto 7.86:1. Los enlaces del video y de “Numbers” respondieron HTTP 200 el 7 dic. 2026; el enlace anterior a “number-systems” dio 404 y se corrigió a `/numbers/`. La página institucional consultada describe CC BY-SA 4.0 International; confirmar crédito/licencia durante la revisión final. No se confirmó el uso con lector de pantalla en dispositivo físico ni la reproducción en redes con restricciones. No se hizo prueba piloto humana.
 
+Tras los ajustes de la misma fecha: los tres casos de corrección muestran opciones sin resultados previos; se comprobó respuesta correcta e incorrecta y reinicio del recorrido. El quiz detectó preguntas vacías y explicación vacía; con diez respuestas correctas mostró 100/100 y con tres errores mostró 70/100; mostró diez explicaciones y permitió repetir. A 390 px y 320 px no hubo desbordamiento horizontal en la página, el quiz ni la rúbrica. `node --check docs/app.js` y `git diff --check` pasaron. El título exacto del video se consultó mediante los metadatos públicos de YouTube oEmbed.
+
+Una comprobación independiente con Node recalculó las tres conversiones, los tres casos de corrección y las respuestas numéricas de seis preguntas del quiz. A 320 px, el encabezado, el quiz y la rúbrica permanecieron dentro del ancho; tras calificar, el foco pasó al encabezado de la puntuación. Las preguntas de método y las explicaciones de los distractores se revisaron manualmente.
+
 ## Límites
 
-El enlace y duración del video proceden del documento de Macrotarea 1; no se hizo una nueva revisión audiovisual del archivo completo en esta etapa. La nota de trabajo previa indica que los subtítulos candidatos no fueron cotejados con el audio. El sitio lo declara expresamente. Los cálculos de contraste cubren pares representativos; no certifican conformidad WCAG de todos los estilos y estados.
+El enlace y duración del video proceden del documento de Macrotarea 1; no se hizo una nueva revisión audiovisual del archivo completo en esta etapa. La nota de trabajo previa indica que los subtítulos candidatos no fueron cotejados con el audio. El aviso visible junto al video se retiró por solicitud del autor; no se afirma que los subtítulos estén corregidos. Los cálculos de contraste cubren pares representativos; no certifican conformidad WCAG de todos los estilos y estados. La puntuación automática del quiz cubre solo selecciones; la explicación escrita necesita revisión humana.
+
+## Estado frente a las instrucciones de Macrotarea 2
+
+| Parte | Estado actual | Pendiente para cumplir plenamente |
+| --- | --- | --- |
+| Introducción | Cinco partes navegables, audiencia, tres objetivos observables, secuencia de 180 minutos, apertura propuesta y fecha de evaluación. | El autor debe confirmar la apertura y revisar objetivos y tiempos. |
+| Contenido | Video propio, guía textual, tiempo y finalidad de ambos; recurso externo solo en «Para profundizar». | Confirmar subtítulos corregidos con el audio, revisar crédito/licencia del recurso y reescribir el texto asistido con la voz del autor. |
+| Interacción | Explorador, tres conversiones con pistas y tres casos de corrección. | Por solicitud expresa del autor se eliminaron la actividad constructiva independiente y el intercambio. Faltan las siete instrucciones de la actividad, los siete elementos del foro y el plan de presencia. |
+| Evaluación | Quiz contextualizado con diez selecciones, puntuación automática, explicación breve y rúbrica analítica visible. | La explicación no se califica automáticamente. El autor debe desarrollar y aprobar tarea, preguntas y rúbrica; revisar que el caso alcance el nivel 3 de contextualización y que la evidencia escrita tenga una forma de valoración/entrega suficiente en un curso activo. |
+| Cierre | Cuatro ideas, lista, siguiente paso y canal de consultas para un curso activo. | El autor debe revisar la redacción. |
+| Publicación y PDF | Carpeta `docs/` lista para una revisión local. | Aún no se autorizó GitHub Pages, no hay enlace público probado en ventana privada ni PDF etiquetado con sus seis partes. No hay prueba piloto humana. El registro literal de prompts debe cotejarse y completarse antes del apéndice. |
+
+**Conclusión:** la versión actual es revisable, pero no cumple todos los requisitos de Macrotarea 2. En particular, la eliminación elegida para Interacción deja requisitos explícitos sin cubrir.
