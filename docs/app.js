@@ -44,6 +44,11 @@ let hintIndex = 0;
 let attempted = false;
 let errorIndex = 0;
 const visited = new Set(['introduccion']);
+const activityProgress = {
+  explorer: false,
+  exercises: exercises.map(() => false),
+  errorCases: errorCases.map(() => false)
+};
 
 function renderBits() {
   bitControls.replaceChildren();
@@ -54,20 +59,25 @@ function renderBits() {
     button.setAttribute('aria-pressed', String(Boolean(bits[index])));
     button.setAttribute('aria-label', `Posición ${value}, bit ${bits[index] ? 'activo' : 'inactivo'}`);
     button.innerHTML = `<strong>${bits[index]}</strong><span>valor ${value}</span>`;
-    button.addEventListener('click', () => { bits[index] = bits[index] ? 0 : 1; updateExplorer(index); });
+    button.addEventListener('click', () => { bits[index] = bits[index] ? 0 : 1; updateExplorer(index, true); });
     bitControls.append(button);
   });
   const decimal = bits.reduce((total, bit, index) => total + bit * positions[index], 0);
   $('#explorer-bits').textContent = bits.join('');
   $('#explorer-sum').textContent = `${bits.map((bit, i) => bit ? positions[i] : null).filter(Number.isInteger).join(' + ') || '0'} = ${decimal}`;
 }
-function updateExplorer(restoreFocus = null) { renderBits(); if (Number.isInteger(restoreFocus)) bitControls.children[restoreFocus]?.focus(); }
+function updateExplorer(restoreFocus = null, recordInteraction = false) {
+  if (recordInteraction) activityProgress.explorer = true;
+  renderBits();
+  if (Number.isInteger(restoreFocus)) bitControls.children[restoreFocus]?.focus();
+  if (recordInteraction) updatePrerequisites();
+}
 $('#explorer-decimal').addEventListener('change', (event) => {
   const n = Number(event.target.value);
   bits = Array(positions.length).fill(0);
   let remainder = n;
   positions.forEach((value, index) => { if (remainder >= value) { bits[index] = 1; remainder -= value; } });
-  updateExplorer();
+  updateExplorer(null, true);
 });
 function showExercise() {
   const exercise = exercises[exerciseIndex];
@@ -108,12 +118,14 @@ $('#check-answer').addEventListener('click', () => {
   const expected = exercises[exerciseIndex];
   const sum = [...input].reduce((total, bit, index) => total + Number(bit) * positions[index], 0);
   if (input === expected.answer) {
+    activityProgress.exercises[exerciseIndex] = true;
     feedback.textContent = `¡Correcto! ${input}₂ = ${positions.filter((_, i) => input[i] === '1').join(' + ')} = ${sum}. La suma recupera ${expected.decimal}.`;
     feedback.className = 'feedback success';
     $('#check-answer').disabled = true;
     $('#answer-input').disabled = true;
     $('#hint-button').disabled = true;
     $('#next-exercise').hidden = false;
+    updatePrerequisites();
   } else {
     const reason = sum === expected.decimal ? 'La suma coincide, pero revisa que el patrón tenga cinco posiciones.' : `Ese patrón suma ${sum}; el objetivo es ${expected.decimal}. Revisa de izquierda a derecha qué posición falta o sobra.`;
     feedback.textContent = `Todavía no. ${reason} Puedes cambiar tu respuesta o pedir otra pista.`;
@@ -138,10 +150,12 @@ function showErrorCase() {
     button.addEventListener('click', () => {
       [...options.children].forEach((choice) => { choice.disabled = true; });
       const correct = index === item.selected;
+      activityProgress.errorCases[errorIndex] = true;
       $('#error-feedback').textContent = `${correct ? 'Correcto.' : 'Todavía no.'} ${item.reasons[index]} ${item.correction}`;
       $('#error-feedback').className = `feedback ${correct ? 'success' : 'error'}`;
       $('#next-error').hidden = false;
       $('#next-error').textContent = errorIndex === errorCases.length - 1 ? 'Repetir los casos ↺' : 'Siguiente caso →';
+      updatePrerequisites();
     });
     options.append(button);
   });
@@ -154,6 +168,39 @@ $('#next-error').addEventListener('click', () => {
   showErrorCase();
   $('#error-options button').focus();
 });
+const quizState = quizQuestions.map(() => ({ attempts: 0, points: 0, resolved: false }));
+function quizQuestionPoints(attemptNumber) { return [10, 7, 4][attemptNumber - 1] || 0; }
+function updatePrerequisites() {
+  const contentDone = $('#content-reviewed').checked;
+  const explorerDone = activityProgress.explorer;
+  const exerciseCount = activityProgress.exercises.filter(Boolean).length;
+  const errorCount = activityProgress.errorCases.filter(Boolean).length;
+  $('#prereq-content').textContent = contentDone ? 'Completa' : 'Pendiente';
+  $('#prereq-explorer').textContent = explorerDone ? 'Completa' : 'Pendiente';
+  $('#prereq-exercises').textContent = exerciseCount === exercises.length ? 'Completas (3 de 3)' : `Pendientes (${exerciseCount} de ${exercises.length})`;
+  $('#prereq-errors').textContent = errorCount === errorCases.length ? 'Completos (3 de 3)' : `Pendientes (${errorCount} de ${errorCases.length})`;
+
+  const pendingActivities = [];
+  if (!contentDone) pendingActivities.push('revisar el video o la guía y marcar la confirmación');
+  if (!explorerDone) pendingActivities.push('probar el explorador de bits');
+  if (exerciseCount < exercises.length) pendingActivities.push(`resolver correctamente las conversiones (${exerciseCount} de 3)`);
+  if (errorCount < errorCases.length) pendingActivities.push(`responder los casos de error (${errorCount} de 3)`);
+  const nameDone = Boolean($('#learner-name').value.trim());
+  const pendingQuestions = quizState.filter((state) => !state.resolved).length;
+  const ready = pendingActivities.length === 0 && nameDone && pendingQuestions === 0;
+  $('#quiz-submit').disabled = !ready;
+
+  let message;
+  if (pendingActivities.length) message = `Pendiente antes del certificado: ${pendingActivities.join('; ')}.`;
+  else if (!nameDone) message = 'Escribe el nombre que aparecerá en el certificado.';
+  else if (pendingQuestions) message = `Actividades previas completas. Verifica las ${pendingQuestions} preguntas restantes para habilitar el certificado.`;
+  else message = 'Actividades previas, nombre y quiz completos. Ya puedes verificar el quiz y generar el certificado.';
+  $('#prerequisite-status').textContent = message;
+}
+function updateQuizPotential() {
+  const possible = quizState.reduce((sum, state) => sum + (state.resolved ? state.points : quizQuestionPoints(state.attempts + 1)), 0);
+  $('#quiz-live-score').textContent = `Puntaje posible con el estado actual: ${possible} de 100. Cada pregunta correcta vale 10, 7 o 4 puntos según el intento; si no se acierta en tres intentos, vale 0.`;
+}
 function renderQuiz() {
   const container = $('#quiz-questions');
   container.replaceChildren();
@@ -169,53 +216,116 @@ function renderQuiz() {
       input.type = 'radio';
       input.name = `quiz-${index}`;
       input.value = String(optionIndex);
+      input.setAttribute('aria-describedby', `quiz-feedback-${index}`);
       const span = document.createElement('span');
       span.textContent = option;
       label.append(input, span);
       fieldset.append(label);
     });
+    const controls = document.createElement('div');
+    controls.className = 'quiz-question-controls';
+    const verify = document.createElement('button');
+    verify.type = 'button';
+    verify.className = 'quiet-button';
+    verify.textContent = 'Verificar pregunta';
+    verify.setAttribute('aria-label', `Verificar respuesta de la pregunta ${index + 1}`);
+    const attempts = document.createElement('span');
+    attempts.id = `quiz-attempts-${index}`;
+    attempts.className = 'quiz-attempts';
+    attempts.textContent = '3 intentos disponibles';
+    controls.append(verify, attempts);
+    const feedback = document.createElement('p');
+    feedback.id = `quiz-feedback-${index}`;
+    feedback.className = 'feedback';
+    feedback.setAttribute('role', 'status');
+    feedback.setAttribute('aria-live', 'polite');
+    fieldset.append(controls, feedback);
+    verify.addEventListener('click', () => {
+      const state = quizState[index];
+      const selected = fieldset.querySelector(`input[name="quiz-${index}"]:checked`);
+      if (!selected) {
+        feedback.textContent = 'Selecciona una opción antes de verificar.';
+        feedback.className = 'feedback error';
+        fieldset.querySelector('input[type="radio"]')?.focus();
+        return;
+      }
+      if (state.resolved) return;
+      state.attempts += 1;
+      fieldset.classList.remove('quiz-question-correct', 'quiz-question-incorrect');
+      const correct = Number(selected.value) === question.correct;
+      fieldset.querySelectorAll('input[type="radio"]').forEach((input) => { input.disabled = true; });
+      verify.disabled = true;
+      attempts.textContent = `Intentos usados: ${state.attempts} de 3`;
+      if (correct) {
+        state.points = quizQuestionPoints(state.attempts);
+        state.resolved = true;
+        feedback.textContent = `Correcto. Obtienes ${state.points} de 10 puntos en esta pregunta. ${question.explanation}`;
+        feedback.className = 'feedback success';
+        fieldset.classList.add('quiz-question-correct');
+      } else if (state.attempts >= 3) {
+        state.points = 0;
+        state.resolved = true;
+        feedback.textContent = `Respuesta incorrecta. Se agotaron los tres intentos; esta pregunta vale 0 puntos. La respuesta correcta era: ${question.options[question.correct]}. ${question.explanation}`;
+        feedback.className = 'feedback error';
+        fieldset.classList.add('quiz-question-incorrect');
+      } else {
+        state.points = 0;
+        const retriesLeft = 3 - state.attempts;
+        feedback.textContent = `Respuesta incorrecta. El puntaje posible de esta pregunta baja a ${quizQuestionPoints(state.attempts + 1)} de 10. Puedes corregirla; te queda${retriesLeft === 1 ? '' : 'n'} ${retriesLeft} reintento${retriesLeft === 1 ? '' : 's'}.`;
+        feedback.className = 'feedback error';
+        fieldset.querySelectorAll('input[type="radio"]').forEach((input) => { input.disabled = false; input.checked = false; });
+        verify.disabled = false;
+        fieldset.classList.add('quiz-question-incorrect');
+      }
+      updateQuizPotential();
+      updatePrerequisites();
+    });
     container.append(fieldset);
   });
+  updateQuizPotential();
 }
 $('#quiz-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  const answers = quizQuestions.map((_, index) => $('#quiz-form').querySelector(`input[name="quiz-${index}"]:checked`));
-  const missing = answers.findIndex((answer) => !answer);
-  if (missing !== -1) {
-    $('#quiz-status').textContent = `Falta responder la pregunta ${missing + 1} de ${quizQuestions.length}.`;
+  const learnerName = $('#learner-name').value.trim();
+  if (!learnerName) {
+    $('#quiz-status').textContent = 'Escribe el nombre que aparecerá en el certificado.';
     $('#quiz-status').className = 'feedback error';
-    $('#quiz-form').querySelector(`input[name="quiz-${missing}"]`).focus();
+    $('#learner-name').focus();
+    updatePrerequisites();
     return;
   }
-  const correct = answers.filter((answer, index) => Number(answer.value) === quizQuestions[index].correct).length;
-  const score = correct * 10;
-  $('#quiz-score').textContent = `Puntuación automática: ${score} de 100 (${correct} de ${quizQuestions.length} respuestas correctas)`;
+  const pendingIndex = quizState.findIndex((state) => !state.resolved);
+  if (pendingIndex !== -1) {
+    $('#quiz-status').textContent = `Todavía falta verificar la pregunta ${pendingIndex + 1}. Resuélvela o agota sus tres intentos para continuar.`;
+    $('#quiz-status').className = 'feedback error';
+    $('#quiz-questions').children[pendingIndex]?.querySelector('input[type="radio"]')?.focus();
+    return;
+  }
+  const score = quizState.reduce((sum, state) => sum + state.points, 0);
+  const correctCount = quizState.filter((state) => state.points > 0).length;
+  $('#quiz-score').textContent = `Resultado del quiz: ${score} de 100 puntos`;
   const review = $('#quiz-review');
   review.replaceChildren();
   quizQuestions.forEach((question, index) => {
     const item = document.createElement('p');
-    const isCorrect = Number(answers[index].value) === question.correct;
-    item.textContent = `Pregunta ${index + 1}: ${isCorrect ? 'Correcta' : 'Incorrecta'}. ${question.explanation}`;
+    item.textContent = `Pregunta ${index + 1}: ${quizState[index].points} de 10 puntos (${quizState[index].attempts} intento${quizState[index].attempts === 1 ? '' : 's'}). ${question.explanation}`;
     review.append(item);
   });
-  $('#quiz-form').querySelectorAll('input[type="radio"]').forEach((input) => { input.disabled = true; });
-  $('#quiz-process').readOnly = true;
+  $('#certificate-points').textContent = `Calificación: ${score} / 100 puntos`;
+  $('#certificate-name').textContent = learnerName;
+  $('#certificate-percent').textContent = `${correctCount} de ${quizQuestions.length} preguntas resueltas con acierto`;
+  $('#certificate-date').textContent = `Fecha de finalización: ${new Intl.DateTimeFormat('es-PR', { dateStyle: 'long' }).format(new Date())}`;
+  $('#certificate').hidden = false;
   $('#quiz-submit').disabled = true;
-  $('#quiz-status').textContent = 'Quiz calificado. Revisa tu puntuación y las explicaciones debajo.';
+  $('#quiz-status').textContent = 'Quiz completado. Tu resultado y certificado están listos para imprimir o guardar como PDF.';
   $('#quiz-status').className = 'feedback success';
   $('#quiz-result').hidden = false;
   $('#quiz-score').focus();
 });
-$('#quiz-retry').addEventListener('click', () => {
-  $('#quiz-form').reset();
-  $('#quiz-form').querySelectorAll('input[type="radio"]').forEach((input) => { input.disabled = false; });
-  $('#quiz-process').readOnly = false;
-  $('#quiz-submit').disabled = false;
-  $('#quiz-result').hidden = true;
-  $('#quiz-status').textContent = '';
-  $('#quiz-status').className = 'feedback';
-  $('#quiz-form input[type="radio"]').focus();
-});
+$('#certificate-print').addEventListener('click', () => window.print());
+$('#learner-name').addEventListener('input', updatePrerequisites);
+$('#content-reviewed').addEventListener('change', updatePrerequisites);
+updatePrerequisites();
 const checkboxes = [...document.querySelectorAll('[data-check]')];
 function updateChecklist() { const count = checkboxes.filter((box) => box.checked).length; $('#checklist-status').textContent = `${count} de ${checkboxes.length} pasos marcados. Esta lista vive en tu navegador.`; try { localStorage.setItem('decimal-binario-checklist', JSON.stringify(checkboxes.map((box) => box.checked))); } catch {} }
 try { const saved = JSON.parse(localStorage.getItem('decimal-binario-checklist') || '[]'); checkboxes.forEach((box, index) => { box.checked = Boolean(saved[index]); }); } catch {}
