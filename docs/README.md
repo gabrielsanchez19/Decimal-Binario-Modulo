@@ -12,15 +12,15 @@ Borrador estático, original y sin dependencias de ejecución. Esta carpeta `doc
 
 ## Vista local
 
-Desde la raíz del repositorio, sirve el proyecto en PowerShell:
+Desde la raíz del repositorio, inicia la vista local en PowerShell con Node.js (ya instalado en este equipo):
 
 ```powershell
-python -m http.server 8000
+node .\preview.cjs
 ```
 
-Abre `http://localhost:8000/docs/`. No se requiere instalar paquetes.
+Abre `http://127.0.0.1:8765/`. Mantén abierta la terminal mientras navegas y presiona `Ctrl+C` para detener el servidor. No se requiere instalar paquetes. Si ese puerto ya está ocupado, usa `node .\preview.cjs 8766` y abre `http://127.0.0.1:8766/`.
 
-También puedes abrir `docs/index.html` directamente en el navegador. Si el puerto 8000 devuelve `ERR_EMPTY_RESPONSE` por un servidor anterior que quedó abierto, inicia uno nuevo en otro puerto con `python -m http.server 8765` y visita `http://localhost:8765/docs/`.
+Como alternativa rápida, `Invoke-Item .\docs\index.html` abre el archivo directamente en tu navegador. El comando `python -m http.server` solo funciona si Python está instalado; en este equipo `python.exe` es el alias de Microsoft Store y no inicia un servidor.
 
 ## Publicación posterior en GitHub Pages
 
