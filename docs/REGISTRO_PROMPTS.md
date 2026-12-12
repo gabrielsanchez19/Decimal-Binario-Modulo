@@ -95,3 +95,17 @@ Fecha de registro: 7 de diciembre de 2026 (America/La_Paz). Este apéndice conse
 ## Registro previo
 
 Existe un borrador anterior de prompts recuperados hasta P10 en `C:\Users\gabym\Documents\Codex\2026-12-04\en-c-users-gabym-onedrive-university\Macrotarea2_Prompts_borrador.md`. Se conserva fuera de este sitio original; cotejarlo con el historial antes de formar el apéndice completo del PDF.
+
+## Prompt de rediseño de actividad · 12 de diciembre de 2026
+
+Herramienta: OpenAI Codex.
+
+Prompt literal:
+> Implementa eso
+
+## Prompt para pasos independientes y sin spoiler · 12 de diciembre de 2026
+
+Herramienta: OpenAI Codex.
+
+Prompt literal:
+> Deberías poder completar estos en particular en el orden que quieras, no que uno te bloquee el otro. Que ellos bloqueen el quiz, no entre si. Y elimina lo de los bits y suma del de abajo, que hace spoiler de la respuesta. Que el usuario sea quien haga eso. Terminas eso y haz commit y push.

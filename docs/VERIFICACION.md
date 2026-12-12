@@ -32,14 +32,14 @@ El enlace y duración del video proceden del documento de Macrotarea 1; no se hi
 
 | Parte | Estado actual | Pendiente para cumplir plenamente |
 | --- | --- | --- |
-| Introducción | Cinco partes navegables, audiencia, tres objetivos observables, secuencia de 180 minutos, apertura propuesta y fecha de evaluación. | El autor debe confirmar la apertura y revisar objetivos y tiempos. |
+| Introducción | Cinco partes navegables, audiencia, tres objetivos observables, secuencia de 205 minutos, apertura propuesta y fecha de evaluación. | El autor debe confirmar la apertura y revisar objetivos y tiempos. |
 | Contenido | Video propio, guía textual, tiempo y finalidad de ambos; recurso externo solo en «Para profundizar». | Confirmar subtítulos corregidos con el audio, revisar crédito/licencia del recurso y reescribir el texto asistido con la voz del autor. |
-| Interacción | Explorador, tres conversiones con pistas y tres casos de corrección. | Por solicitud expresa del autor se eliminaron la actividad constructiva independiente y el intercambio. Faltan las siete instrucciones de la actividad, los siete elementos del foro y el plan de presencia. |
+| Interacción | Explorador, tres conversiones con pistas, tres casos de corrección y la actividad constructiva «Arregla el sensor», probada en navegador con sus tres pasos independientes. | El autor solicitó eliminar el intercambio; por ello faltan la consigna de foro y el plan de presencia docente. |
 | Evaluación | Quiz contextualizado con diez selecciones, puntuación automática, explicación breve y rúbrica analítica visible. | La explicación no se califica automáticamente. El autor debe desarrollar y aprobar tarea, preguntas y rúbrica; revisar que el caso alcance el nivel 3 de contextualización y que la evidencia escrita tenga una forma de valoración/entrega suficiente en un curso activo. |
 | Cierre | Cuatro ideas, lista, siguiente paso y canal de consultas para un curso activo. | El autor debe revisar la redacción. |
 | Publicación y PDF | Carpeta `docs/` lista para una revisión local. | Aún no se autorizó GitHub Pages, no hay enlace público probado en ventana privada ni PDF etiquetado con sus seis partes. No hay prueba piloto humana. El registro literal de prompts debe cotejarse y completarse antes del apéndice. |
 
-**Conclusión:** la versión actual es revisable, pero no cumple todos los requisitos de Macrotarea 2. En particular, la eliminación elegida para Interacción deja requisitos explícitos sin cubrir.
+**Conclusión:** la versión actual es revisable, pero no cumple todos los requisitos de Macrotarea 2. En particular, faltan la consigna de intercambio y el plan de presencia docente solicitados por la tarea.
 
 ## Verificación del quiz por pregunta · 12 de diciembre de 2026
 
@@ -58,3 +58,15 @@ Se añadió «Audita una lectura» como actividad constructiva aparte de la prá
 Las actividades que habilitan el quiz llevan la marca «REQUISITO PARA EL QUIZ», y la lista de evaluación enlaza a cada una. El botón «Verificar quiz completo» inicia deshabilitado. En navegador se confirmó que sigue deshabilitado tras completar solo la bitácora; después se completaron la revisión de contenido, el explorador, las tres conversiones, los tres casos de error, la bitácora y el nombre. Se contestaron las diez preguntas: una incorrecta habilitó corrección en dos reintentos y redujo el puntaje posible de 10 a 7; las demás se acertaron al primer intento. El botón se habilitó al completarse todo y generó un certificado de prueba con «Ana M. Rivera» y 97/100. La puntuación y el nombre se comprobaron en la página; no se guardó ni subió un PDF.
 
 A 390 px, los cinco enlaces de navegación caben y `document.documentElement.scrollWidth` no supera el ancho disponible (375 CSS px en el viewport emulado de 390 px). La vista del certificado no produjo desbordamiento horizontal. Esta comprobación es emulada en navegador, no una prueba en teléfono físico.
+
+## Rediseño de la actividad constructiva · 12 de diciembre de 2026
+
+Se reemplazó «Audita una lectura» por «Arregla el sensor», una misión guiada en tres pasos: calcular qué representa 11000₂, cambiar bits para que el patrón represente 26 y explicar qué posición cambió y por qué. La explicación se puede descargar como archivo de texto y la actividad sigue siendo requisito para habilitar el quiz.
+
+En la vista previa local se probó una entrada vacía y una lectura incorrecta; ambas pidieron corregir sin avanzar. Se comprobó que los bits empiezan bloqueados, se habilitan al calcular 24 y actualizan su suma al cambiar posiciones. Una combinación que sumaba 18 recibió retroalimentación; al ajustar el patrón a 11010₂, el paso de explicación se habilitó. La explicación completa marcó la actividad como completada y mostró la descarga; el navegador confirmó el archivo `actividad-arregla-el-sensor.txt`. El quiz siguió deshabilitado porque faltaban otros requisitos. A 390 px no hubo desbordamiento horizontal. Esta prueba se hizo en navegador emulado, no en un teléfono físico.
+
+## Pasos independientes y práctica sin spoiler · 12 de diciembre de 2026
+
+Se quitó la dependencia entre los tres pasos: leer el valor, corregir los bits y explicar el cambio. Cada paso se puede completar por separado y en cualquier orden; el quiz requiere los tres. La pantalla ya no muestra el patrón ni la suma debajo de los controles de bits. Una respuesta incorrecta solo pide revisar el patrón, sin revelar su suma.
+
+En navegador se completaron los pasos en este orden: corregir los bits, explicar el cambio y leer el valor inicial. Los controles y campos de los tres pasos estaban disponibles desde el inicio. El paso de corrección rechazó el patrón inicial sin mostrar el total; tras activarse el bit de valor 2, confirmó que la selección representaba 26. El indicador mostró 3 de 3, mientras el quiz siguió deshabilitado por otros requisitos pendientes. Se descargó el archivo de explicación. A 390 px los tres pasos y los cinco enlaces de navegación caben sin desbordamiento horizontal. `node --check docs/app.js` y `git diff --check` pasaron.
