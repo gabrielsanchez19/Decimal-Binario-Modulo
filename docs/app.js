@@ -45,6 +45,7 @@ let attempted = false;
 let errorIndex = 0;
 const visited = new Set(['introduccion']);
 const activityProgress = {
+  audit: false,
   explorer: false,
   exercises: exercises.map(() => false),
   errorCases: errorCases.map(() => false)
@@ -171,16 +172,19 @@ $('#next-error').addEventListener('click', () => {
 const quizState = quizQuestions.map(() => ({ attempts: 0, points: 0, resolved: false }));
 function quizQuestionPoints(attemptNumber) { return [10, 7, 4][attemptNumber - 1] || 0; }
 function updatePrerequisites() {
+  const auditDone = activityProgress.audit;
   const contentDone = $('#content-reviewed').checked;
   const explorerDone = activityProgress.explorer;
   const exerciseCount = activityProgress.exercises.filter(Boolean).length;
   const errorCount = activityProgress.errorCases.filter(Boolean).length;
+  $('#prereq-audit').textContent = auditDone ? 'Completa' : 'Pendiente';
   $('#prereq-content').textContent = contentDone ? 'Completa' : 'Pendiente';
   $('#prereq-explorer').textContent = explorerDone ? 'Completa' : 'Pendiente';
   $('#prereq-exercises').textContent = exerciseCount === exercises.length ? 'Completas (3 de 3)' : `Pendientes (${exerciseCount} de ${exercises.length})`;
   $('#prereq-errors').textContent = errorCount === errorCases.length ? 'Completos (3 de 3)' : `Pendientes (${errorCount} de ${errorCases.length})`;
 
   const pendingActivities = [];
+  if (!auditDone) pendingActivities.push('completar la bitácora «Audita una lectura»');
   if (!contentDone) pendingActivities.push('revisar el video o la guía y marcar la confirmación');
   if (!explorerDone) pendingActivities.push('probar el explorador de bits');
   if (exerciseCount < exercises.length) pendingActivities.push(`resolver correctamente las conversiones (${exerciseCount} de 3)`);
@@ -191,7 +195,7 @@ function updatePrerequisites() {
   $('#quiz-submit').disabled = !ready;
 
   let message;
-  if (pendingActivities.length) message = `Pendiente antes del certificado: ${pendingActivities.join('; ')}.`;
+  if (pendingActivities.length) message = `Pendiente para habilitar el quiz completo: ${pendingActivities.join('; ')}.`;
   else if (!nameDone) message = 'Escribe el nombre que aparecerá en el certificado.';
   else if (pendingQuestions) message = `Actividades previas completas. Verifica las ${pendingQuestions} preguntas restantes para habilitar el certificado.`;
   else message = 'Actividades previas, nombre y quiz completos. Ya puedes verificar el quiz y generar el certificado.';
@@ -201,6 +205,51 @@ function updateQuizPotential() {
   const possible = quizState.reduce((sum, state) => sum + (state.resolved ? state.points : quizQuestionPoints(state.attempts + 1)), 0);
   $('#quiz-live-score').textContent = `Puntaje posible con el estado actual: ${possible} de 100. Cada pregunta correcta vale 10, 7 o 4 puntos según el intento; si no se acierta en tres intentos, vale 0.`;
 }
+function auditSumMatches(input, expectedTerms) {
+  const terms = input.split('+').map((term) => term.trim());
+  return terms.length === expectedTerms.length && terms.every((term, index) => /^\d+$/.test(term) && Number(term) === expectedTerms[index]);
+}
+$('#audit-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const fields = [
+    [$('#audit-decision-13').value === 'yes', 'Revisa si 01101₂ coincide con el objetivo 13.'],
+    [auditSumMatches($('#audit-sum-13').value, [8, 4, 1]), 'Escribe las posiciones activas de 01101₂: usa 8, 4 y 1.'],
+    [$('#audit-decision-22').value === 'yes', 'Revisa si 10110₂ coincide con el objetivo 22.'],
+    [auditSumMatches($('#audit-sum-22').value, [16, 4, 2]), 'Escribe las posiciones activas de 10110₂: usa 16, 4 y 2.'],
+    [$('#audit-decision-26').value === 'no', 'La propuesta 11000₂ debe marcarse como incorrecta para 26.'],
+    [auditSumMatches($('#audit-sum-26').value, [16, 8]), 'La propuesta 11000₂ suma las posiciones 16 y 8.'],
+    [$('#audit-correction-26').value.trim() === '11010', 'Revisa la corrección de 11000₂ para que represente 26 con cinco bits.'],
+    [$('#audit-explanation').value.trim().length >= 30, 'Explica tu decisión y la corrección con al menos 30 caracteres.']
+  ];
+  const firstError = fields.find(([valid]) => !valid);
+  if (firstError) {
+    $('#audit-feedback').textContent = firstError[1];
+    $('#audit-feedback').className = 'feedback error';
+    return;
+  }
+  activityProgress.audit = true;
+  $('#audit-feedback').textContent = 'Bitácora correcta. Las dos primeras propuestas coinciden con sus objetivos; la tercera se corrige a 11010₂ = 16 + 8 + 2 = 26. Ya puedes descargar tu producto.';
+  $('#audit-feedback').className = 'feedback success';
+  $('#audit-download').hidden = false;
+  $('#audit-check').disabled = true;
+  $('#audit-form').querySelectorAll('input, select, textarea').forEach((control) => { control.disabled = true; });
+  updatePrerequisites();
+});
+$('#audit-download').addEventListener('click', () => {
+  const report = [
+    'Bitácora de auditoría · Del decimal al binario',
+    `13₁₀ · propuesta 01101₂ · ${$('#audit-sum-13').value} · correcta`,
+    `22₁₀ · propuesta 10110₂ · ${$('#audit-sum-22').value} · correcta`,
+    `26₁₀ · propuesta 11000₂ · ${$('#audit-sum-26').value} · corregida a ${$('#audit-correction-26').value.trim()}₂`,
+    `Explicación: ${$('#audit-explanation').value.trim()}`
+  ].join('\n');
+  const url = URL.createObjectURL(new Blob([report], { type: 'text/plain;charset=utf-8' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'bitacora-audita-una-lectura.txt';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
 function renderQuiz() {
   const container = $('#quiz-questions');
   container.replaceChildren();
