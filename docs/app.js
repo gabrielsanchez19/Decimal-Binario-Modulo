@@ -187,12 +187,6 @@ $('#quiz-form').addEventListener('submit', (event) => {
     $('#quiz-form').querySelector(`input[name="quiz-${missing}"]`).focus();
     return;
   }
-  if (!$('#quiz-process').value.trim()) {
-    $('#quiz-status').textContent = 'Falta escribir tu comprobación breve antes de calificar.';
-    $('#quiz-status').className = 'feedback error';
-    $('#quiz-process').focus();
-    return;
-  }
   const correct = answers.filter((answer, index) => Number(answer.value) === quizQuestions[index].correct).length;
   const score = correct * 10;
   $('#quiz-score').textContent = `Puntuación automática: ${score} de 100 (${correct} de ${quizQuestions.length} respuestas correctas)`;
