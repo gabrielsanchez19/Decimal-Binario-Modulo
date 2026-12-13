@@ -109,3 +109,10 @@ Herramienta: OpenAI Codex.
 
 Prompt literal:
 > Deberías poder completar estos en particular en el orden que quieras, no que uno te bloquee el otro. Que ellos bloqueen el quiz, no entre si. Y elimina lo de los bits y suma del de abajo, que hace spoiler de la respuesta. Que el usuario sea quien haga eso. Terminas eso y haz commit y push.
+
+## Prompt para consigna opcional de intercambio · 12 de diciembre de 2026
+
+Herramienta: OpenAI Codex.
+
+Prompt literal:
+> Añade en la sección Interacción una actividad opcional de intercambio entre pares sobre conversiones decimal-binario. Incluye el contexto, qué publica cada estudiante, la evidencia que debe mostrar, cómo responde a un compañero, las fechas propuestas para mi revisión, el criterio para saber si está bien y un párrafo sobre cuándo participaría la persona docente y cómo cerraría el intercambio. Indica que se haría en el foro del curso si estuviera activo y que participar no es requisito para completar el quiz ni obtener el certificado. Estímala en 15 minutos opcionales, aparte del tiempo obligatorio del módulo.
