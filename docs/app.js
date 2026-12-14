@@ -352,15 +352,15 @@ $('#task-ai-use').addEventListener('change', () => {
 });
 $('#performance-form').addEventListener('submit', (event) => {
   event.preventDefault();
-  const fields = ['task-bits-a', 'task-sum-a', 'task-bits-b', 'task-sum-b', 'task-decision', 'task-reason', 'task-ai-use'];
+  const fields = ['task-decimal-a', 'task-sum-a', 'task-decimal-b', 'task-sum-b', 'task-decision', 'task-reason', 'task-ai-use'];
   if ($('#task-ai-use').value === 'yes') fields.push('task-ai-details');
   const missing = fields.find((id) => !$('#' + id).value.trim());
-  const invalidBits = ['task-bits-a', 'task-bits-b'].find((id) => !/^[01]{5}$/.test($('#' + id).value.trim()));
+  const invalidDecimal = ['task-decimal-a', 'task-decimal-b'].find((id) => !/^(?:[0-9]|[12][0-9]|3[01])$/.test($('#' + id).value.trim()));
   const invalidSum = ['task-sum-a', 'task-sum-b'].find((id) => !validPositionSum($('#' + id).value));
-  const invalid = missing || invalidBits || invalidSum;
+  const invalid = missing || invalidDecimal || invalidSum;
   if (invalid) {
     performanceEvidence = null;
-    $('#performance-status').textContent = missing ? 'Completa todos los campos, incluida la declaración de uso de IA.' : invalidBits ? 'Escribe exactamente cinco bits: solo 0 y 1, conservando los ceros iniciales.' : 'Escribe las posiciones separadas por +. Puedes añadir = y el total; no escribas otras operaciones.';
+    $('#performance-status').textContent = missing ? 'Completa todos los campos, incluida la declaración de uso de IA.' : invalidDecimal ? 'Escribe cada lectura decimal como un número entero de 0 a 31, sin signos ni fracciones.' : 'Escribe las posiciones separadas por +. Puedes añadir = y el total; no escribas otras operaciones.';
     $('#performance-status').className = 'feedback error';
     $('#' + invalid).focus();
     invalidateCertificate();
@@ -383,9 +383,9 @@ function renderEvidenceAnnex(learnerName) {
   $('#annex-name').textContent = 'Estudiante: ' + learnerName;
   const task = $('#annex-task');
   task.replaceChildren();
-  addEvidenceLine(task, 'Sensor A · lectura 23 · bits escritos', performanceEvidence['task-bits-a']);
+  addEvidenceLine(task, 'Sensor A · patrón dado 10111₂ · decimal escrito', performanceEvidence['task-decimal-a']);
   addEvidenceLine(task, 'Suma escrita para A', performanceEvidence['task-sum-a']);
-  addEvidenceLine(task, 'Sensor B · lectura 27 · bits escritos', performanceEvidence['task-bits-b']);
+  addEvidenceLine(task, 'Sensor B · patrón dado 11011₂ · decimal escrito', performanceEvidence['task-decimal-b']);
   addEvidenceLine(task, 'Suma escrita para B', performanceEvidence['task-sum-b']);
   addEvidenceLine(task, 'Decisión del estudiante', taskDecisionLabels[performanceEvidence['task-decision']]);
   addEvidenceLine(task, 'Explicación y comprobación del estudiante', performanceEvidence['task-reason']);

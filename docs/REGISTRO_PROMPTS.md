@@ -183,3 +183,12 @@ Herramienta: OpenAI Codex. Respuestas literales del autor a las preguntas de acl
 > No, y no encontró ningun problema
 
 Estas dos respuestas amplían el apéndice de los documentos de 48 a 50 mensajes.
+
+
+## Confirmación en celular y conversión inversa · 14 de diciembre de 2026
+
+Herramienta: OpenAI Codex. Prompt literal del autor (la imagen adjunta se conserva en el historial):
+
+> Lo he comprobado y funciona todo correctamente. Ahora, sobre la tarea, quiero arreglar esta parte, al darte los numeros que son, es obviamente que 27 es mayor que 23 por lo que la pregunta de cual sensor se activa es redundante. Cambialo a los numeros binarios y que el usuario sea el que deba hacer la conversión para atrás.
+
+El apéndice local incorpora este mensaje y las consultas precedentes de estado y acceso en celular; reúne 54 mensajes.
