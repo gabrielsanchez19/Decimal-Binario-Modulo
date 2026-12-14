@@ -164,3 +164,11 @@ Herramienta: OpenAI Codex. Comentarios literales del autor; la propuesta referen
 > Trabaja ambas cosas y me explicas en que consisten y que hiciste una vez las termines
 
 > Pushea y commitea todo lo que hagas
+
+## Documentos de entrega fuera del repositorio · 14 de diciembre de 2026
+
+Herramienta: OpenAI Codex. Prompt literal del autor:
+
+> Una vez termines, ponte a trabajar en el PDF que se entrega junto con el modulo, en base a todo lo trabajado. Haz 2, uno pdf y otro word editable. No los hagas en el repo, hazlos en un folder local dedicado en el folder de Documents.
+
+Se recuperaron 48 mensajes de usuario del registro original de preparación y del historial de esta conversación para el apéndice de los documentos. Las referencias del asistente se distinguen de los comentarios del usuario; los archivos originales de apoyo se conservan junto a la documentación local, fuera del repositorio.
