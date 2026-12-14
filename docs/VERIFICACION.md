@@ -1,6 +1,6 @@
 # Verificación del módulo
 
-Estado al 7 de diciembre de 2026: construcción en curso; no publicado. No se realizó prueba piloto con participantes.
+Estado actualizado al 14 de diciembre de 2026: publicado en https://gabrielsanchez19.github.io/Decimal-Binario-Modulo/ desde `main`, carpeta `/docs`. El enlace público respondió HTTP 200 en una solicitud sin autenticación en esta revisión. El autor reportó haber probado el módulo sin problemas; no indicó alcance, dispositivos ni participantes independientes. Las comprobaciones fechadas que siguen describen la versión y las condiciones de cada momento; algunos comportamientos se modificaron después, como se documenta en las entradas posteriores.
 
 ## Cálculos revisados
 
@@ -26,20 +26,28 @@ Una comprobación independiente con Node recalculó las tres conversiones, los t
 
 ## Límites
 
-El enlace y duración del video proceden del documento de Macrotarea 1; no se hizo una nueva revisión audiovisual del archivo completo en esta etapa. La nota de trabajo previa indica que los subtítulos candidatos no fueron cotejados con el audio. El aviso visible junto al video se retiró por solicitud del autor; no se afirma que los subtítulos estén corregidos. Los cálculos de contraste cubren pares representativos; no certifican conformidad WCAG de todos los estilos y estados. La puntuación automática del quiz cubre solo selecciones; la explicación escrita necesita revisión humana.
+El enlace y duración del video proceden del documento de Macrotarea 1. El 14 de diciembre el autor confirmó que ese video está bien y tiene los elementos requeridos. Se registra como confirmación del autor; no representa un nuevo cotejo completo entre audio y subtítulos realizado por el asistente. Los cálculos de contraste cubren pares representativos; no certifican conformidad WCAG de todos los estilos y estados. La puntuación automática del quiz cubre solo selecciones. «Arregla el sensor» comprueba datos numéricos concretos; la explicación y la nueva ficha de evaluación se conservan para revisión docente. Guardar la ficha comprueba su integridad y formato, sin asignar nota ni afirmar que el razonamiento sea correcto.
 
 ## Estado frente a las instrucciones de Macrotarea 2
 
 | Parte | Estado actual | Pendiente para cumplir plenamente |
 | --- | --- | --- |
-| Introducción | Cinco partes navegables, audiencia, tres objetivos observables, secuencia de 205 minutos, apertura propuesta y fecha de evaluación. | El autor debe confirmar la apertura y revisar objetivos y tiempos. |
-| Contenido | Video propio, guía textual, tiempo y finalidad de ambos; recurso externo solo en «Para profundizar». | Confirmar subtítulos corregidos con el audio, revisar crédito/licencia del recurso y reescribir el texto asistido con la voz del autor. |
-| Interacción | Explorador, tres conversiones con pistas, tres casos de corrección, actividad constructiva «Arregla el sensor» e intercambio opcional con consigna y plan de presencia docente. El usuario confirmó que la consigna se utilizará. | Confirmar las fechas ficticias propuestas. El intercambio ocurriría en el foro del curso si estuviera activo; no se creó un foro ni se simularon participantes. |
-| Evaluación | Quiz contextualizado con diez selecciones, puntuación automática, explicación breve y rúbrica analítica visible. | La explicación no se califica automáticamente. El autor debe desarrollar y aprobar tarea, preguntas y rúbrica; revisar que el caso alcance el nivel 3 de contextualización y que la evidencia escrita tenga una forma de valoración/entrega suficiente en un curso activo. |
-| Cierre | Cuatro ideas, lista, siguiente paso y canal de consultas para un curso activo. | El autor debe revisar la redacción. |
-| Publicación y PDF | Carpeta `docs/` lista para una revisión local. | Aún no se autorizó GitHub Pages, no hay enlace público probado en ventana privada ni PDF etiquetado con sus seis partes. No hay prueba piloto humana. El registro literal de prompts debe cotejarse y completarse antes del apéndice. |
+| Introducción | Cinco partes navegables, audiencia, tres objetivos observables, secuencia de 220 minutos, apertura propuesta y fecha de evaluación. El autor indica que ve bien los materiales y no considera necesario ajustar las fechas ficticias. | Reflejar la versión final de objetivos y tiempos en el mapa de alineación del PDF. |
+| Contenido | Video propio confirmado por el autor como adecuado; guía textual, tiempo y finalidad de ambos. Recurso externo solo en «Para profundizar»; crédito institucional y licencia CC BY-SA 4.0 corroborados el 14 de diciembre. | Declarar con precisión en el PDF la ayuda de IA y qué verificó el autor. No atribuir al asistente un cotejo completo de los subtítulos. |
+| Interacción | Explorador, tres conversiones con pistas, tres casos de corrección, «Arregla el sensor» con comprobación de posición y diferencia, e intercambio opcional con consigna y plan de presencia docente. El usuario confirmó que la consigna se utilizará y mantiene las fechas ficticias. | El intercambio ocurriría en el foro del curso si estuviera activo; no requiere participantes reales. La explicación del sensor queda adjunta para revisión humana, sin calificación automática. |
+| Evaluación | Mini tarea contextualizada: el estudiante prepara una ficha para configurar el aviso de un prototipo, convierte dos lecturas ficticias, muestra sumas y justifica su decisión. Incluye instrucciones, rúbrica analítica de cuatro criterios sobre 20 puntos, declaración de IA y entrega como anexo del certificado. Se conserva el quiz sobre 100 puntos con sus propios criterios. | El autor debe revisar y poder explicar las nuevas instrucciones y niveles de la rúbrica. Justificar el contexto de aplicación en el PDF. En un curso activo, la persona docente valoraría la ficha; no se simula esa valoración. |
+| Cierre | Cuatro ideas, lista actualizada con ficha y sensor, entrega del certificado con anexo y canal de consultas para un curso activo. | Documentar la versión final en el PDF. |
+| Publicación y PDF | GitHub Pages activo; despliegue exitoso y apertura en perfil privado documentados en la sesión del 12 de diciembre. HTTP 200 sin autenticación comprobado de nuevo el 14 de diciembre. El autor reporta pruebas sin problemas. | Preparar el PDF etiquetado con sus seis partes después de resolver el módulo. Precisar el recorrido y las pruebas reales del autor; no inventar un piloto independiente. Cotejar y completar el registro literal de prompts para el apéndice. |
 
-**Conclusión:** la consigna de intercambio fue aceptada para uso y se mantiene opcional. Las fechas ficticias se muestran como propuestas. Siguen pendientes requisitos de evaluación, revisión de materiales, publicación y documentación para el PDF.
+La publicación ya está resuelta y se incorporó evidencia propia de procedimiento en Evaluación con una rúbrica docente. Las fechas ficticias se conservan por decisión del autor. El PDF queda pospuesto hasta la revisión de los ajustes del módulo; no se declara una evaluación docente ni un piloto independiente que no hayan ocurrido.
+
+## Confirmaciones del autor y revisión documental · 14 de diciembre de 2026
+
+El autor señaló que ve bien los materiales, confirmó que el video es el de su Macrotarea 1 y reportó: «Lo he probado y todo chillin». Se registra una revisión y prueba informada por el propio autor, sin atribuirle una prueba con lector de pantalla, teléfono físico ni participantes independientes que no haya descrito. También indicó que las fechas propuestas no requieren ajustes y que el PDF se hará después de resolver lo pendiente.
+
+Se comprobó nuevamente el acceso público del módulo (HTTP 200 sin autenticación). El recurso «Numbers» respondió HTTP 200; su página identifica al University of Canterbury Computer Science Education Research Group y enlaza la licencia Creative Commons Attribution-ShareAlike 4.0 International. Esos datos coinciden con el crédito del apartado «Para profundizar». Esta consulta no es una nueva prueba funcional de las actividades.
+
+Se actualizaron el README principal, el README del sitio y este registro para reflejar la publicación y separar el quiz de la explicación del sensor. Se conserva el historial de las pruebas anteriores sin presentar sus versiones antiguas como comportamiento actual.
 
 ## Verificación del quiz por pregunta · 12 de diciembre de 2026
 
@@ -74,3 +82,16 @@ En navegador se completaron los pasos en este orden: corregir los bits, explicar
 ## Intercambio opcional entre pares · 12 de diciembre de 2026
 
 Se añadió a Interacción una consigna opcional de 15 minutos, fuera de los 205 minutos obligatorios. Pide publicar una conversión decimal a binario de cinco bits con su suma posicional, responder a una publicación con una comprobación concreta y seguir un criterio de exactitud y respeto. Propone publicación hasta el 13 de diciembre y respuesta hasta el 14 de diciembre de 2026; son fechas ficticias que permanecen identificadas como propuestas. Indica que el intercambio ocurriría en el foro del curso si estuviera activo, que no requiere participantes reales y que no afecta el quiz ni el certificado. Incluye un párrafo sobre la presencia docente los días 13 y 14 y el cierre el 15 de diciembre. El usuario confirmó que usará la consigna. En vista previa se comprobó que aparece en Interacción; a 390 px no hubo desbordamiento horizontal.
+
+
+## Mini tarea y evidencia de procedimiento · 14 de diciembre de 2026
+
+Se incorporó «¿Cuándo debe encenderse el aviso?», una ficha de 15 minutos para un club de electrónica: lecturas ficticias A = 23 y B = 27; aviso desde 26. Las conversiones verificadas son 10111₂ = 16 + 4 + 2 + 1 = 23 y 11011₂ = 16 + 8 + 2 + 1 = 27. La decisión correcta es activar el aviso solo para B. El estudiante escribe los bits, las sumas, la decisión, una explicación y su declaración de uso de IA. La rúbrica docente distingue cuatro criterios con niveles observables de 5, 3 y 0 puntos; total 20 puntos. Se conserva separada de la nota automática del quiz. La secuencia suma 220 minutos obligatorios y el intercambio conserva sus 15 minutos opcionales.
+
+«Arregla el sensor» ya no se completa por superar una longitud mínima de texto. La página exige seleccionar la posición 2, indicar una diferencia de 2 y escribir una explicación. Se comprueban los datos numéricos; la calidad del texto permanece sujeta a revisión humana. Los tres pasos siguen disponibles en cualquier orden. La nota de transparencia ya no muestra la solución numérica antes de responder. La descarga utiliza los datos escritos y seleccionados por el estudiante.
+
+Pasaron 43 comprobaciones de flujo con Playwright y Chromium headless: campos vacíos y formatos incompletos; posición y diferencia incorrectas; pasos en distinto orden; patrón incorrecto; foco con Espacio y Tab; declaración de IA condicional; guardado repetido; ficha con contenido incorrecto conservada sin afirmar acierto para su revisión docente; requisitos del certificado; intentos del quiz y penalizaciones; edición de ficha, explicación y nombre; regeneración del anexo y pérdida de nombre y respuestas al recargar. Un caso con aciertos de 7 y 4 puntos y una pregunta agotada produjo 81/100. No hubo excepciones JavaScript. Se comprobaron anchos emulados de 390 y 320 px sin desbordamiento horizontal. Los recursos externos se bloquearon durante estas pruebas para aislar el flujo local.
+
+Se generó un certificado de muestra con identidad ficticia mediante impresión de Chromium: dos páginas A4, certificado y anexo. Se extrajo el texto y se renderizaron ambas páginas con Poppler; la inspección visual mostró textos legibles, sin solapamiento ni recorte. El anexo contiene la ficha y explicación reales de la sesión, declaración de IA y valoración docente pendiente /20. No se cargó un archivo en la plataforma ni se realizó una prueba con dispositivo físico. Este PDF de muestra es una comprobación técnica del certificado, no el PDF final de documentación de la Macrotarea.
+
+También pasaron `node --check docs/app.js` y `git diff --check`.

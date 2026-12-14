@@ -123,3 +123,44 @@ Herramienta: OpenAI Codex.
 
 Prompt literal:
 > Voy a usar la consignia, así que puedes hacer los ajustes para que sea implementado. Y de paso, elimina todo lo que tenga un borrador o secciones que indiquen que es borrador, ya que esto será parte de la versión final a utilizarse.
+
+## Comentarios sobre los pendientes y la documentación · 14 de diciembre de 2026
+
+Herramienta: OpenAI Codex. Se conservan literalmente los siete comentarios del autor adjuntos a las citas de la respuesta anterior; los textos de referencia citados y sus metadatos permanecen en el historial del chat. Esta entrada registra los comentarios, no una reproducción íntegra del mensaje con sus citas.
+
+1. Sobre cómo resolver la evidencia de procedimiento en Evaluación:
+
+> Como se resolvería eso?
+
+2. Sobre la revisión del contenido y la autoría:
+
+> Todo lo veo muy bien. Algo en particular que te preocupe?
+
+3. Sobre su video de Macrotarea 1:
+
+> Mi video está bien. Tiene todas las cosas. Es el de mi macrotarea 1, recuerdalo.
+
+4. Sobre las fechas propuestas:
+
+> Eso no importa.
+
+5. Sobre las pruebas del módulo:
+
+> Lo he probado y todo chillin
+
+6. Sobre cuándo preparar el PDF:
+
+> Lo hacemos despues de cuadrar todo lo que nos falte.
+
+7. Sobre corregir la documentación desactualizada:
+
+> Se corrige.
+
+
+## Implementación de evidencia y autorización de Git · 14 de diciembre de 2026
+
+Herramienta: OpenAI Codex. Comentarios literales del autor; la propuesta referenciada se conserva en el historial del chat.
+
+> Trabaja ambas cosas y me explicas en que consisten y que hiciste una vez las termines
+
+> Pushea y commitea todo lo que hagas

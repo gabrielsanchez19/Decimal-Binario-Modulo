@@ -50,6 +50,12 @@ const activityProgress = {
   exercises: exercises.map(() => false),
   errorCases: errorCases.map(() => false)
 };
+let performanceEvidence = null;
+function invalidateCertificate() {
+  $('#submission-print').hidden = true;
+  $('#quiz-result').hidden = true;
+  $('#quiz-status').textContent = '';
+}
 
 function renderBits() {
   bitControls.replaceChildren();
@@ -183,6 +189,7 @@ function updatePrerequisites() {
   $('#prereq-explorer').textContent = explorerDone ? 'Completa' : 'Pendiente';
   $('#prereq-exercises').textContent = exerciseCount === exercises.length ? 'Completas (3 de 3)' : `Pendientes (${exerciseCount} de ${exercises.length})`;
   $('#prereq-errors').textContent = errorCount === errorCases.length ? 'Completos (3 de 3)' : `Pendientes (${errorCount} de ${errorCases.length})`;
+  $('#prereq-task').textContent = performanceEvidence ? 'Guardada para valoración docente' : 'Pendiente';
 
   const pendingActivities = [];
   if (!auditDone) pendingActivities.push(`completar los tres pasos de «Arregla el sensor» (${auditCount} de 3)`);
@@ -190,6 +197,7 @@ function updatePrerequisites() {
   if (!explorerDone) pendingActivities.push('probar el explorador de bits');
   if (exerciseCount < exercises.length) pendingActivities.push(`resolver correctamente las conversiones (${exerciseCount} de 3)`);
   if (errorCount < errorCases.length) pendingActivities.push(`responder los casos de error (${errorCount} de 3)`);
+  if (!performanceEvidence) pendingActivities.push('guardar la mini tarea para el anexo');
   const nameDone = Boolean($('#learner-name').value.trim());
   const pendingQuestions = quizState.filter((state) => !state.resolved).length;
   const ready = pendingActivities.length === 0 && nameDone && pendingQuestions === 0;
@@ -273,25 +281,46 @@ $('#audit-check-bits').addEventListener('click', () => {
 });
 $('#audit-finish').addEventListener('click', () => {
   const explanation = $('#audit-explanation').value.trim();
-  if (explanation.length < 12) {
-    $('#audit-feedback').textContent = 'Explica qué posición cambiaste y cómo ayudó a llegar a 26.';
+  const position = $('#audit-position');
+  const difference = $('#audit-difference');
+  if (!position.value || difference.value === '' || !explanation) {
+    $('#audit-feedback').textContent = 'Elige la posición, escribe cuánto falta y explica por qué harías ese cambio.';
     $('#audit-feedback').className = 'feedback error';
-    $('#audit-explanation').focus();
+    (!position.value ? position : difference.value === '' ? difference : $('#audit-explanation')).focus();
+    return;
+  }
+  if (Number(position.value) !== 2 || Number(difference.value) !== 2) {
+    $('#audit-feedback').textContent = 'La posición elegida y la diferencia no coinciden con el cambio necesario. Calcula cuánto falta desde el patrón inicial hasta 26 y revisa qué posición aporta esa cantidad.';
+    $('#audit-feedback').className = 'feedback error';
+    (Number(position.value) !== 2 ? position : difference).focus();
     return;
   }
   auditExplanationVerified = true;
-  $('#audit-feedback').textContent = 'Explicación guardada. Este paso está completo.';
+  $('#audit-feedback').textContent = 'Posición y diferencia correctas. Explicación guardada para revisión docente; este paso está completo. La página no califica tu redacción.';
   $('#audit-feedback').className = 'feedback success';
-  $('#audit-explanation').disabled = true;
+  [position, difference, $('#audit-explanation')].forEach((field) => { field.disabled = true; });
   $('#audit-finish').disabled = true;
+  $('#audit-edit').hidden = false;
   $('#audit-download').hidden = false;
   updateAuditProgress();
+});
+$('#audit-edit').addEventListener('click', () => {
+  auditExplanationVerified = false;
+  ['#audit-position', '#audit-difference', '#audit-explanation', '#audit-finish'].forEach((selector) => { $(selector).disabled = false; });
+  $('#audit-edit').hidden = true;
+  $('#audit-download').hidden = true;
+  $('#audit-feedback').textContent = 'Edita y vuelve a guardar la explicación antes de generar el certificado.';
+  invalidateCertificate();
+  updateAuditProgress();
+  $('#audit-position').focus();
 });
 $('#audit-download').addEventListener('click', () => {
   const report = [
     'Actividad: Arregla el sensor',
-    'Valor del patrón inicial 11000₂: 16 + 8 = 24',
-    'Patrón corregido: ' + auditBits.join('') + '₂ = 16 + 8 + 2 = 26',
+    'Valor indicado por el estudiante para 11000₂: ' + $('#audit-reading').value,
+    'Patrón seleccionado por el estudiante: ' + auditBits.join('') + '₂',
+    'Posición elegida para activar: ' + $('#audit-position').value,
+    'Diferencia indicada: ' + $('#audit-difference').value,
     'Explicación: ' + $('#audit-explanation').value.trim()
   ].join('\n');
   const url = URL.createObjectURL(new Blob([report], { type: 'text/plain;charset=utf-8' }));
@@ -302,6 +331,72 @@ $('#audit-download').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 renderAuditBits();
+const taskDecisionLabels = { a: 'Solo el sensor A', b: 'Solo el sensor B', both: 'Ambos sensores', neither: 'Ninguno' };
+function validPositionSum(value) {
+  // Solo se valida el formato. La exactitud se valora con la rúbrica docente.
+  return /^(16|8|4|2|1)(\s*\+\s*(16|8|4|2|1))*(\s*=\s*\d{1,2})?$/.test(value.trim());
+}
+function invalidateTask() {
+  performanceEvidence = null;
+  $('#performance-status').textContent = 'Hay cambios sin guardar. Guarda la ficha para actualizar el anexo.';
+  $('#performance-status').className = 'feedback';
+  invalidateCertificate();
+  updatePrerequisites();
+}
+$('#performance-form').addEventListener('input', invalidateTask);
+$('#performance-form').addEventListener('change', invalidateTask);
+$('#task-ai-use').addEventListener('change', () => {
+  const usesAI = $('#task-ai-use').value === 'yes';
+  $('#task-ai-details-wrap').hidden = !usesAI;
+  $('#task-ai-details').required = usesAI;
+});
+$('#performance-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const fields = ['task-bits-a', 'task-sum-a', 'task-bits-b', 'task-sum-b', 'task-decision', 'task-reason', 'task-ai-use'];
+  if ($('#task-ai-use').value === 'yes') fields.push('task-ai-details');
+  const missing = fields.find((id) => !$('#' + id).value.trim());
+  const invalidBits = ['task-bits-a', 'task-bits-b'].find((id) => !/^[01]{5}$/.test($('#' + id).value.trim()));
+  const invalidSum = ['task-sum-a', 'task-sum-b'].find((id) => !validPositionSum($('#' + id).value));
+  const invalid = missing || invalidBits || invalidSum;
+  if (invalid) {
+    performanceEvidence = null;
+    $('#performance-status').textContent = missing ? 'Completa todos los campos, incluida la declaración de uso de IA.' : invalidBits ? 'Escribe exactamente cinco bits: solo 0 y 1, conservando los ceros iniciales.' : 'Escribe las posiciones separadas por +. Puedes añadir = y el total; no escribas otras operaciones.';
+    $('#performance-status').className = 'feedback error';
+    $('#' + invalid).focus();
+    invalidateCertificate();
+    updatePrerequisites();
+    return;
+  }
+  performanceEvidence = Object.fromEntries(fields.map((id) => [id, $('#' + id).value.trim()]));
+  $('#performance-status').textContent = 'Ficha guardada para el anexo. Se comprobó que está completa y tiene el formato solicitado; su exactitud y explicación quedan pendientes de valoración docente sobre 20 puntos. Puedes editarla y volver a guardarla.';
+  $('#performance-status').className = 'feedback success';
+  updatePrerequisites();
+});
+function addEvidenceLine(container, label, value) {
+  const paragraph = document.createElement('p');
+  const heading = document.createElement('strong');
+  heading.textContent = label + ': ';
+  paragraph.append(heading, document.createTextNode(value));
+  container.append(paragraph);
+}
+function renderEvidenceAnnex(learnerName) {
+  $('#annex-name').textContent = 'Estudiante: ' + learnerName;
+  const task = $('#annex-task');
+  task.replaceChildren();
+  addEvidenceLine(task, 'Sensor A · lectura 23 · bits escritos', performanceEvidence['task-bits-a']);
+  addEvidenceLine(task, 'Suma escrita para A', performanceEvidence['task-sum-a']);
+  addEvidenceLine(task, 'Sensor B · lectura 27 · bits escritos', performanceEvidence['task-bits-b']);
+  addEvidenceLine(task, 'Suma escrita para B', performanceEvidence['task-sum-b']);
+  addEvidenceLine(task, 'Decisión del estudiante', taskDecisionLabels[performanceEvidence['task-decision']]);
+  addEvidenceLine(task, 'Explicación y comprobación del estudiante', performanceEvidence['task-reason']);
+  addEvidenceLine(task, 'Uso de IA declarado', performanceEvidence['task-ai-use'] === 'yes' ? performanceEvidence['task-ai-details'] : 'El estudiante declara que no usó IA para esta tarea.');
+  const audit = $('#annex-audit');
+  audit.replaceChildren();
+  addEvidenceLine(audit, 'Valor indicado para el patrón inicial 11000', $('#audit-reading').value);
+  addEvidenceLine(audit, 'Patrón corregido por el estudiante', auditBits.join(''));
+  addEvidenceLine(audit, 'Posición elegida / diferencia indicada', $('#audit-position').value + ' / ' + $('#audit-difference').value);
+  addEvidenceLine(audit, 'Explicación del estudiante', $('#audit-explanation').value.trim());
+}
 function renderQuiz() {
   const container = $('#quiz-questions');
   container.replaceChildren();
@@ -402,6 +497,13 @@ $('#quiz-form').addEventListener('submit', (event) => {
     $('#quiz-questions').children[pendingIndex]?.querySelector('input[type="radio"]')?.focus();
     return;
   }
+  // Comprobar de nuevo los requisitos aunque se envíe el formulario sin pulsar el botón.
+  updatePrerequisites();
+  if ($('#quiz-submit').disabled) {
+    $('#quiz-status').textContent = $('#prerequisite-status').textContent;
+    $('#quiz-status').className = 'feedback error';
+    return;
+  }
   const score = quizState.reduce((sum, state) => sum + state.points, 0);
   const correctCount = quizState.filter((state) => state.points > 0).length;
   $('#quiz-score').textContent = `Resultado del quiz: ${score} de 100 puntos`;
@@ -412,20 +514,21 @@ $('#quiz-form').addEventListener('submit', (event) => {
     item.textContent = `Pregunta ${index + 1}: ${quizState[index].points} de 10 puntos (${quizState[index].attempts} intento${quizState[index].attempts === 1 ? '' : 's'}). ${question.explanation}`;
     review.append(item);
   });
-  $('#certificate-points').textContent = `Calificación: ${score} / 100 puntos`;
+  $('#certificate-points').textContent = `Calificación del quiz: ${score} / 100 puntos`;
   $('#certificate-name').textContent = learnerName;
   $('#certificate-percent').textContent = `${correctCount} de ${quizQuestions.length} preguntas resueltas con acierto`;
   $('#certificate-date').textContent = `Fecha de finalización: ${new Intl.DateTimeFormat('es-PR', { dateStyle: 'long' }).format(new Date())}`;
-  $('#certificate').hidden = false;
+  renderEvidenceAnnex(learnerName);
+  $('#submission-print').hidden = false;
   $('#quiz-submit').disabled = true;
-  $('#quiz-status').textContent = 'Quiz completado. Tu resultado y certificado están listos para imprimir o guardar como PDF.';
+  $('#quiz-status').textContent = 'Quiz completado. Imprime o guarda un único PDF con el certificado y su anexo. La mini tarea queda pendiente de valoración docente.';
   $('#quiz-status').className = 'feedback success';
   $('#quiz-result').hidden = false;
   $('#quiz-score').focus();
 });
-$('#certificate-print').addEventListener('click', () => window.print());
-$('#learner-name').addEventListener('input', updatePrerequisites);
-$('#content-reviewed').addEventListener('change', updatePrerequisites);
+$('#certificate-print').addEventListener('click', () => { if (!$('#submission-print').hidden) window.print(); });
+$('#learner-name').addEventListener('input', () => { invalidateCertificate(); updatePrerequisites(); });
+$('#content-reviewed').addEventListener('change', () => { invalidateCertificate(); updatePrerequisites(); });
 updatePrerequisites();
 const checkboxes = [...document.querySelectorAll('[data-check]')];
 function updateChecklist() { const count = checkboxes.filter((box) => box.checked).length; $('#checklist-status').textContent = `${count} de ${checkboxes.length} pasos marcados. Esta lista vive en tu navegador.`; try { localStorage.setItem('decimal-binario-checklist', JSON.stringify(checkboxes.map((box) => box.checked))); } catch {} }
