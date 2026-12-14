@@ -1,6 +1,6 @@
 # Verificación del módulo
 
-Estado actualizado al 14 de diciembre de 2026: publicado en https://gabrielsanchez19.github.io/Decimal-Binario-Modulo/ desde `main`, carpeta `/docs`. El enlace público respondió HTTP 200 en una solicitud sin autenticación en esta revisión. El autor reportó haber probado el módulo sin problemas; no indicó alcance, dispositivos ni participantes independientes. Las comprobaciones fechadas que siguen describen la versión y las condiciones de cada momento; algunos comportamientos se modificaron después, como se documenta en las entradas posteriores.
+Estado actualizado al 14 de diciembre de 2026: publicado en https://gabrielsanchez19.github.io/Decimal-Binario-Modulo/ desde `main`, carpeta `/docs`. El enlace público respondió HTTP 200 en una solicitud sin autenticación en esta revisión. El autor reportó que lo probaron él y su novia; ella no conocía el tema y no encontró problemas. No se especificaron dispositivo, navegador, fecha exacta ni alcance del recorrido. Las comprobaciones fechadas que siguen describen la versión y las condiciones de cada momento; algunos comportamientos se modificaron después, como se documenta en las entradas posteriores.
 
 ## Cálculos revisados
 
@@ -37,9 +37,9 @@ El enlace y duración del video proceden del documento de Macrotarea 1. El 14 de
 | Interacción | Explorador, tres conversiones con pistas, tres casos de corrección, «Arregla el sensor» con comprobación de posición y diferencia, e intercambio opcional con consigna y plan de presencia docente. El usuario confirmó que la consigna se utilizará y mantiene las fechas ficticias. | El intercambio ocurriría en el foro del curso si estuviera activo; no requiere participantes reales. La explicación del sensor queda adjunta para revisión humana, sin calificación automática. |
 | Evaluación | Mini tarea contextualizada: el estudiante prepara una ficha para configurar el aviso de un prototipo, convierte dos lecturas ficticias, muestra sumas y justifica su decisión. Incluye instrucciones, rúbrica analítica de cuatro criterios sobre 20 puntos, declaración de IA y entrega como anexo del certificado. Se conserva el quiz sobre 100 puntos con sus propios criterios. | El autor debe revisar y poder explicar las nuevas instrucciones y niveles de la rúbrica. Justificar el contexto de aplicación en el PDF. En un curso activo, la persona docente valoraría la ficha; no se simula esa valoración. |
 | Cierre | Cuatro ideas, lista actualizada con ficha y sensor, entrega del certificado con anexo y canal de consultas para un curso activo. | Documentar la versión final en el PDF. |
-| Publicación y PDF | GitHub Pages activo; despliegue exitoso y apertura en perfil privado documentados en la sesión del 12 de diciembre. HTTP 200 sin autenticación comprobado de nuevo el 14 de diciembre. El autor reporta pruebas sin problemas. | Preparar el PDF etiquetado con sus seis partes después de resolver el módulo. Precisar el recorrido y las pruebas reales del autor; no inventar un piloto independiente. Cotejar y completar el registro literal de prompts para el apéndice. |
+| Publicación y PDF | GitHub Pages activo. Word editable y PDF etiquetado preparados fuera del repositorio con seis partes, capturas y 50 mensajes en el apéndice. El autor confirmó un piloto con su pareja, quien no conocía el tema y no encontró problemas. | Revisar personalmente los nuevos textos. Dispositivo, navegador, fecha exacta y alcance del piloto no especificados; no se atribuye observación directa al asistente. |
 
-La publicación ya está resuelta y se incorporó evidencia propia de procedimiento en Evaluación con una rúbrica docente. Las fechas ficticias se conservan por decisión del autor. El PDF queda pospuesto hasta la revisión de los ajustes del módulo; no se declara una evaluación docente ni un piloto independiente que no hayan ocurrido.
+La publicación ya está resuelta y se incorporó evidencia propia de procedimiento en Evaluación con una rúbrica docente. Las fechas ficticias se conservan por decisión del autor. Los documentos Word y PDF ya están preparados e incorporan el piloto reportado por el autor. No se declara una evaluación docente ni se inventan detalles técnicos de esa prueba.
 
 ## Confirmaciones del autor y revisión documental · 14 de diciembre de 2026
 
@@ -95,3 +95,10 @@ Pasaron 43 comprobaciones de flujo con Playwright y Chromium headless: campos va
 Se generó un certificado de muestra con identidad ficticia mediante impresión de Chromium: dos páginas A4, certificado y anexo. Se extrajo el texto y se renderizaron ambas páginas con Poppler; la inspección visual mostró textos legibles, sin solapamiento ni recorte. El anexo contiene la ficha y explicación reales de la sesión, declaración de IA y valoración docente pendiente /20. No se cargó un archivo en la plataforma ni se realizó una prueba con dispositivo físico. Este PDF de muestra es una comprobación técnica del certificado, no el PDF final de documentación de la Macrotarea.
 
 También pasaron `node --check docs/app.js` y `git diff --check`.
+
+
+## Confirmación del piloto por el autor · 14 de diciembre de 2026
+
+El autor aclaró: «Lo probé yo y mi novia también». A la pregunta sobre el conocimiento previo de ella y las dificultades, respondió: «No, y no encontró ningun problema». Se registra que la pareja del autor participó sin conocer previamente el tema y que, según lo informado, no encontró problemas. No se reportaron cambios derivados de su prueba. No se especificaron dispositivo, navegador, fecha exacta de realización ni alcance del recorrido. Esta entrada amplía la información disponible en las notas anteriores: no representa una observación directa del asistente ni una prueba adicional con lector de pantalla o teléfono físico.
+
+Se actualizaron los documentos locales Word y PDF y su apéndice con estas dos aclaraciones; el apéndice reúne ahora 50 mensajes. El piloto ya no figura como no realizado.

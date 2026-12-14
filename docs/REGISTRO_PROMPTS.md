@@ -172,3 +172,14 @@ Herramienta: OpenAI Codex. Prompt literal del autor:
 > Una vez termines, ponte a trabajar en el PDF que se entrega junto con el modulo, en base a todo lo trabajado. Haz 2, uno pdf y otro word editable. No los hagas en el repo, hazlos en un folder local dedicado en el folder de Documents.
 
 Se recuperaron 48 mensajes de usuario del registro original de preparación y del historial de esta conversación para el apéndice de los documentos. Las referencias del asistente se distinguen de los comentarios del usuario; los archivos originales de apoyo se conservan junto a la documentación local, fuera del repositorio.
+
+
+## Confirmaciones de la prueba piloto · 14 de diciembre de 2026
+
+Herramienta: OpenAI Codex. Respuestas literales del autor a las preguntas de aclaración; las preguntas completas y sus fechas constan en el apéndice local.
+
+> Lo probé yo y mi novia también.
+
+> No, y no encontró ningun problema
+
+Estas dos respuestas amplían el apéndice de los documentos de 48 a 50 mensajes.
